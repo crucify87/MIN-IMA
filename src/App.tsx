@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { loginWithGoogle, logout } from './lib/firebase';
 import { ViewType } from './types';
@@ -17,14 +17,14 @@ import Sidebar from './components/common/Sidebar';
 import WorkspaceHeader from './components/common/WorkspaceHeader';
 
 // Sections
-import DashboardContent from './components/sections/DashboardContent';
-import InventoryContent from './components/sections/InventoryContent';
-import ItemDetailContent from './components/sections/ItemDetailContent';
-import LogisticsContent from './components/sections/LogisticsContent';
-import ProductionContent from './components/sections/ProductionContent';
-import SettingsContent from './components/sections/SettingsContent';
-import CatalogContent from './components/sections/CatalogContent';
-import WorkforceContent from './components/sections/WorkforceContent';
+const DashboardContent = lazy(() => import('./components/sections/DashboardContent'));
+const InventoryContent = lazy(() => import('./components/sections/InventoryContent'));
+const ItemDetailContent = lazy(() => import('./components/sections/ItemDetailContent'));
+const LogisticsContent = lazy(() => import('./components/sections/LogisticsContent'));
+const ProductionContent = lazy(() => import('./components/sections/ProductionContent'));
+const SettingsContent = lazy(() => import('./components/sections/SettingsContent'));
+const CatalogContent = lazy(() => import('./components/sections/CatalogContent'));
+const WorkforceContent = lazy(() => import('./components/sections/WorkforceContent'));
 
 // --- Main App Component ---
 
@@ -205,6 +205,7 @@ export default function App() {
                 exit={{ opacity: 0, y: -10 }} 
                 transition={{ duration: 0.2 }}
               >
+                <Suspense fallback={<div role="status" className="py-12 text-center text-sm text-outline">화면을 불러오는 중입니다.</div>}>
                 {currentView === 'dashboard' && (
                   <DashboardContent 
                     inventory={inventory} 
@@ -280,6 +281,7 @@ export default function App() {
                 {currentView === 'catalog' && (
                   <CatalogContent canEditItems={canEditItems} />
                 )}
+                </Suspense>
               </motion.div>
             </AnimatePresence>
           </div>
