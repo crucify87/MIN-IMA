@@ -13,9 +13,8 @@ import { useAuth } from './hooks/useAuth';
 import { useAppData } from './hooks/useAppData';
 
 // Components
-import AppLogo from './components/common/AppLogo';
 import Sidebar from './components/common/Sidebar';
-import MobileNav from './components/common/MobileNav';
+import WorkspaceHeader from './components/common/WorkspaceHeader';
 
 // Sections
 import DashboardContent from './components/sections/DashboardContent';
@@ -179,25 +178,24 @@ export default function App() {
   }
 
   const { canEditItems, canViewPrices, canEditPrices, canManageUsers } = permissions;
-  const sidebarLogo = "/blank-logo.svg";
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] flex overflow-x-hidden">
-      {/* Sidebar for Desktop */}
-      <div className="hidden lg:block">
+    <div className="workspace-app">
+      <div className="workspace-page">
+        <WorkspaceHeader view={currentView} onNavigate={handleNavigate} />
+        <div className="workspace-layout">
         <Sidebar 
           view={currentView} 
           setView={(v) => handleNavigate(v)} 
           user={{...user, ...userData}} 
           onLogout={handleLogout} 
-          logoSrc={sidebarLogo}
+          counts={{ inventory: inventory.length, logistics: logistics.length, production: production.length }}
         />
-      </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 lg:ml-80 min-h-screen flex flex-col items-center min-w-0 w-full overflow-x-hidden">
+      <div className="workspace-body">
         {/* Content Body */}
-        <main className="w-full max-w-screen-2xl p-4 md:p-10 lg:p-12 mb-24 lg:mb-0">
+        <main className="workspace-content">
           <div className="w-full">
             <AnimatePresence mode="wait">
               <motion.div 
@@ -287,7 +285,9 @@ export default function App() {
           </div>
         </main>
 
-        <MobileNav view={currentView} setView={(v) => handleNavigate(v)} />
+      </div>
+        </div>
+        <footer className="workspace-footer">MIN IMA · 함께 일하는 공간</footer>
       </div>
     </div>
   );

@@ -772,9 +772,9 @@ function DashboardContent({ inventory, production, logistics, partners, onNaviga
       : [];
 
     return (
-      <div 
+      <button type="button"
         onClick={handleCardClick}
-        className={`bg-white px-4 py-5 md:px-5 md:py-6 rounded-[28px] md:rounded-[34px] border-2 transition-all flex flex-col items-center justify-center gap-3 min-h-[150px] md:min-h-[190px] cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] ${stat.active ? 'border-primary shadow-xl shadow-primary/10' : 'border-outline-variant/30 shadow-sm'} ${stat.isCategory ? 'hover:border-primary/50' : 'hover:border-primary/30'}`}
+        className="dashboard-stat"
       >
         <div className="text-center space-y-1.5 w-full min-w-0">
           <p className={`text-[11px] md:text-sm font-black uppercase tracking-tight ${stat.active ? 'text-primary' : 'text-outline'} truncate`}>{stat.label}</p>
@@ -822,7 +822,7 @@ function DashboardContent({ inventory, production, logistics, partners, onNaviga
             </span>
           </div>
         )}
-      </div>
+      </button>
     );
   };
 
@@ -849,7 +849,7 @@ function DashboardContent({ inventory, production, logistics, partners, onNaviga
       {/* Statistics Grid */}
       <section className="space-y-4 md:space-y-8">
         {/* Row 1: Raw Meat + Main Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className="dashboard-stat-grid">
           {row1.map((stat, idx) => (
             <StatCard key={`row1-${idx}`} stat={stat} idx={idx} />
           ))}
