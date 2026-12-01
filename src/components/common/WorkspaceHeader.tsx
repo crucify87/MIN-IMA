@@ -7,6 +7,26 @@ interface WorkspaceHeaderProps {
 }
 
 export default function WorkspaceHeader({ view, onNavigate }: WorkspaceHeaderProps) {
+  const navigationRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const navigation = navigationRef.current;
+    if (!navigation) return;
+    const keepActiveMenuVisible = () => {
+      const active = navigation.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!active || navigation.scrollWidth <= navigation.clientWidth) return;
+      const menuBounds = navigation.getBoundingClientRect();
+      const activeBounds = active.getBoundingClientRect();
+      if (activeBounds.left < menuBounds.left || activeBounds.right > menuBounds.right) {
+        navigation.scrollLeft += activeBounds.left - menuBounds.left - (navigation.clientWidth - activeBounds.width) / 2;
+      }
+    };
+    keepActiveMenuVisible();
+    const observer = new ResizeObserver(keepActiveMenuVisible);
+    observer.observe(navigation);
+    return () => observer.disconnect();
+  }, [view]);
+
   return (
     <>
       <div className="workspace-topline">
@@ -21,7 +41,7 @@ export default function WorkspaceHeader({ view, onNavigate }: WorkspaceHeaderPro
         </div>
         <div className="workspace-cover-note"><span>MIN IMA WORKSPACE</span><p>차곡차곡 쌓이는 오늘의 기록</p></div>
       </header>
-      <nav className="workspace-navigation" aria-label="주요 업무 메뉴">
+      <nav ref={navigationRef} className="workspace-navigation" aria-label="주요 업무 메뉴">
         {workspaceMenu.map(item => {
           const active = view === item.id || (view === 'detail' && item.id === 'inventory');
           return <button key={item.id} type="button" onClick={() => onNavigate(item.id)} aria-current={active ? 'page' : undefined}>{item.label}</button>;
@@ -30,3 +50,4 @@ export default function WorkspaceHeader({ view, onNavigate }: WorkspaceHeaderPro
     </>
   );
 }
+import { useEffect, useRef } from 'react';
