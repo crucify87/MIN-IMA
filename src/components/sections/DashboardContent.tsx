@@ -856,16 +856,13 @@ function DashboardContent({ inventory, production, logistics, partners, onNaviga
         </div>
 
         {/* Row 2: Remaining Categories */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {row2.map((stat, idx) => (
-            <StatCard key={`row2-${idx}`} stat={stat} idx={idx} />
-          ))}
-          {row2.length === 0 && (
-            <div className="col-span-full text-center py-8 bg-slate-50/50 rounded-2xl border border-dashed border-outline-variant/30">
-              <span className="text-xs font-bold text-outline uppercase tracking-widest">부속물, 돼지고기, 소고기, 기타 재고 정보가 없습니다</span>
-            </div>
-          )}
-        </div>
+        {row2.length > 0 && (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            {row2.map((stat, idx) => (
+              <StatCard key={`row2-${idx}`} stat={stat} idx={idx} />
+            ))}
+          </div>
+        )}
       </section>
 
 
