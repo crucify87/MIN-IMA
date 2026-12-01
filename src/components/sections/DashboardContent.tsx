@@ -829,7 +829,7 @@ function DashboardContent({ inventory, production, logistics, partners, onNaviga
   return (
     <div className="space-y-10">
       {/* Dashboard Header */}
-      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:gap-6 px-1 md:px-0">
+      <header className="flex items-center justify-between gap-4 md:gap-6 px-1 md:px-0">
         <div className="space-y-1">
           <h1 className="text-3xl md:text-5xl font-black text-on-surface tracking-tighter">대시보드</h1>
         </div>
